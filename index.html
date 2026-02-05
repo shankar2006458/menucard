@@ -1,0 +1,1104 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XYZ Restaurant - Art Deco Elegance</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&amp;family=Cinzel:wght@400;500;600;700&amp;family=Lora:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    
+    .font-display {
+      font-family: 'Playfair Display', Georgia, serif;
+      letter-spacing: -0.02em;
+    }
+    
+    .font-accent {
+      font-family: 'Cinzel', Georgia, serif;
+      letter-spacing: 0.05em;
+    }
+    
+    .font-body {
+      font-family: 'Lora', Georgia, serif;
+    }
+    
+    /* Art Deco Background */
+    .deco-bg {
+      background: linear-gradient(135deg, #0f0f1e 0%, #1a1428 25%, #2d1b3d 50%, #1a1428 75%, #0f0f1e 100%);
+      position: relative;
+      overflow: hidden;
+    }
+    
+    .deco-pattern {
+      position: absolute;
+      opacity: 0.03;
+      pointer-events: none;
+    }
+    
+    /* Luxe Cards */
+    .deco-card {
+      background: linear-gradient(135deg, rgba(20, 12, 36, 0.95) 0%, rgba(25, 15, 42, 0.95) 100%);
+      border: 2px solid;
+      border-image: linear-gradient(135deg, #d4af37 0%, #f0e68c 50%, #d4af37 100%) 1;
+      box-shadow: 
+        0 0 50px rgba(212, 175, 55, 0.3),
+        inset 0 1px 0 rgba(255, 255, 255, 0.1),
+        0 10px 40px rgba(0, 0, 0, 0.6);
+      position: relative;
+    }
+    
+    .deco-card::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: -1px;
+      right: -1px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      opacity: 0.6;
+    }
+    
+    .deco-card::after {
+      content: '';
+      position: absolute;
+      bottom: -1px;
+      left: -1px;
+      right: -1px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      opacity: 0.3;
+    }
+    
+    .deco-button {
+      background: linear-gradient(135deg, #d4af37 0%, #ffd700 50%, #d4af37 100%);
+      border: 2px solid #f0e68c;
+      color: #0f0f1e;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(212, 175, 55, 0.4);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      text-transform: uppercase;
+      font-size: 0.9rem;
+    }
+    
+    .deco-button::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.3);
+      transition: left 0.3s ease;
+    }
+    
+    .deco-button:hover::before {
+      left: 100%;
+    }
+    
+    .deco-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 50px rgba(212, 175, 55, 0.6);
+    }
+    
+    .deco-button:active {
+      transform: translateY(-1px);
+    }
+    
+    .deco-button-secondary {
+      background: transparent;
+      border: 2px solid rgba(212, 175, 55, 0.6);
+      color: #d4af37;
+      transition: all 0.3s ease;
+    }
+    
+    .deco-button-secondary:hover {
+      background: rgba(212, 175, 55, 0.1);
+      border-color: #d4af37;
+      box-shadow: 0 0 30px rgba(212, 175, 55, 0.3);
+    }
+    
+    /* Art Deco Dividers */
+    .deco-divider {
+      height: 3px;
+      background: linear-gradient(90deg, transparent, #d4af37, transparent);
+      position: relative;
+      margin: 2rem 0;
+    }
+    
+    .deco-divider::before,
+    .deco-divider::after {
+      content: '◆';
+      position: absolute;
+      top: -6px;
+      color: #d4af37;
+      font-size: 0.75rem;
+    }
+    
+    .deco-divider::before {
+      left: 0;
+    }
+    
+    .deco-divider::after {
+      right: 0;
+    }
+    
+    /* Sections */
+    .section {
+      opacity: 0;
+      transform: translateY(40px);
+      transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+      pointer-events: none;
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      overflow-y: auto;
+    }
+    
+    .section.active {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    
+    /* Cards */
+    .category-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      cursor: pointer;
+      position: relative;
+    }
+    
+    .category-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 0%, rgba(212, 175, 55, 0.2) 0%, transparent 70%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      border-radius: inherit;
+      pointer-events: none;
+    }
+    
+    .category-card:hover::before {
+      opacity: 1;
+    }
+    
+    .category-card:hover {
+      transform: translateY(-12px) rotateX(5deg);
+      box-shadow: 0 30px 60px rgba(212, 175, 55, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+    }
+    
+    .dish-card {
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    
+    .dish-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 25px 50px rgba(212, 175, 55, 0.25);
+    }
+    
+    /* Animations */
+    @keyframes shimmer {
+      0% { left: -100%; }
+      100% { left: 100%; }
+    }
+    
+    @keyframes fadeInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    @keyframes pulse-glow {
+      0%, 100% { box-shadow: 0 0 20px rgba(212, 175, 55, 0.3); }
+      50% { box-shadow: 0 0 40px rgba(212, 175, 55, 0.5); }
+    }
+    
+    .animate-in {
+      animation: fadeInUp 0.7s ease forwards;
+      opacity: 0;
+    }
+    
+    .stagger-1 { animation-delay: 0.1s; }
+    .stagger-2 { animation-delay: 0.2s; }
+    .stagger-3 { animation-delay: 0.3s; }
+    .stagger-4 { animation-delay: 0.4s; }
+    .stagger-5 { animation-delay: 0.5s; }
+    .stagger-6 { animation-delay: 0.6s; }
+    .stagger-7 { animation-delay: 0.7s; }
+    .stagger-8 { animation-delay: 0.8s; }
+    .stagger-9 { animation-delay: 0.9s; }
+    
+    .pulse-gold {
+      animation: pulse-glow 3s ease-in-out infinite;
+    }
+    
+    /* Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 15, 30, 0.5);
+    }
+    
+    ::-webkit-scrollbar-thumb {
+      background: linear-gradient(180deg, #d4af37 0%, #ffd700 50%, #d4af37 100%);
+      border-radius: 5px;
+    }
+    
+    ::-webkit-scrollbar-thumb:hover {
+      box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
+    }
+    
+    /* Gold accent */
+    .gold-text {
+      background: linear-gradient(135deg, #ffd700 0%, #d4af37 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    
+    .gold-border {
+      border-color: #d4af37;
+    }
+    
+    /* Responsive */
+    @media (max-width: 640px) {
+      .font-display {
+        font-size: 2rem;
+      }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full font-body bg-black text-white"><!-- Background -->
+  <div class="fixed inset-0 deco-bg"><!-- Art Deco Pattern -->
+   <svg class="deco-pattern w-full h-full" viewbox="0 0 1200 800"><defs>
+     <pattern id="deco-lines" x="0" y="0" width="100" height="100" patternunits="userSpaceOnUse">
+      <line x1="0" y1="0" x2="100" y2="100" stroke="#d4af37" />
+      <line x1="100" y1="0" x2="0" y2="100" stroke="#d4af37" />
+      <circle cx="50" cy="50" r="20" fill="none" stroke="#d4af37" />
+     </pattern>
+    </defs> <rect width="1200" height="800" fill="url(#deco-lines)" />
+   </svg>
+  </div><!-- Main Container -->
+  <div class="relative h-full w-full overflow-hidden"><!-- Cart Header -->
+   <header id="cart-header" class="fixed bottom-0 left-0 right-0 z-50 p-4 hidden">
+    <div class="deco-card rounded-none px-6 py-3 h-24 max-w-7xl mx-auto flex justify-between items-center">
+    <button onclick="navigateTo('home')" class="flex items-center gap-3 text-white/90 hover:text-amber-400 transition-colors">
+      <svg class="w-8 h-8 text-amber-400" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+      </svg><span id="header-restaurant-name" class="font-display text-lg font-bold gold-text">XYZ Restaurant</span> </button> <button onclick="toggleCart()" class="deco-button-secondary rounded-md px-6 py-2 flex items-center gap-3 font-accent text-sm">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+      </svg><span id="cart-count" class="font-bold">0</span> <span class="hidden sm:inline">items</span> <span class="text-amber-400 font-bold">₹<span id="cart-total">0</span></span> </button>
+    </div>
+   </header><!-- Sections Container -->
+   <div class="relative h-full w-full"><!-- Section 1: Home -->
+    <section id="home-section" class="section active p-4 sm:p-8">
+     <div class="h-full flex items-center justify-center">
+      <div class="deco-card rounded-lg p-8 sm:p-16 max-w-3xl w-full"><!-- Decorative Top -->
+       <div class="text-center mb-8">
+        <div class="flex justify-center gap-2 mb-6">
+         <div class="w-2 h-2 bg-amber-400 rotate-45"></div>
+         <div class="w-2 h-2 bg-amber-400"></div>
+         <div class="w-2 h-2 bg-amber-400 rotate-45"></div>
+        </div>
+       </div><!-- Restaurant Name -->
+       <h1 id="home-restaurant-name" class="font-display text-5xl sm:text-7xl font-black text-center gold-text mb-2 animate-in stagger-1">XYZ Restaurant</h1><!-- Tagline -->
+       <p id="home-tagline" class="font-accent text-amber-400 text-center text-sm sm:text-base tracking-widest uppercase mb-8 animate-in stagger-2">Fine Dining Experience</p><!-- Divider -->
+       <div class="deco-divider mb-8 animate-in stagger-3"></div><!-- Description -->
+       <p id="home-description" class="text-white/80 text-center text-base sm:text-lg leading-relaxed mb-8 animate-in stagger-4">Experience the pinnacle of culinary artistry. Our exquisite selection of traditional and contemporary dishes celebrates the finest flavors. From fragrant biryanis to succulent tandoori preparations, each plate is a masterpiece crafted with passion and precision.</p><!-- Decorative Divider -->
+       <div class="flex items-center justify-center gap-4 mb-8 animate-in stagger-5">
+        <div class="h-px w-12 bg-amber-400/40"></div>
+        <svg class="w-5 h-5 text-amber-400" fill="currentColor" viewbox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm3.5-9c.83 0 1.5-.67 1.5-1.5S16.33 8 15.5 8 14 8.67 14 9.5s.67 1.5 1.5 1.5zm-7 0c.83 0 1.5-.67 1.5-1.5S9.33 8 8.5 8 7 8.67 7 9.5 7.67 11 8.5 11zm3.5 6.5c2.33 0 4.31-1.46 5.11-3.5H6.89c.8 2.04 2.78 3.5 5.11 3.5z" />
+        </svg>
+        <div class="h-px w-12 bg-amber-400/40"></div>
+       </div><!-- Contact Info -->
+       <div class="space-y-4 mb-10 animate-in stagger-6"><a href="https://maps.app.goo.gl/gTeNGMpivEwPRw296" target="_blank" rel="noopener noreferrer" class="flex items-center justify-center gap-3 text-white/70 hover:text-amber-400 transition-colors group">
+         <svg class="w-6 h-6 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /> <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+         </svg><span id="home-address" class="font-body">Asansol, West Bengal, India</span> </a> <a href="tel:+916297020266" class="flex items-center justify-center gap-3 text-white/70 hover:text-amber-400 transition-colors group">
+         <svg class="w-6 h-6 group-hover:scale-110 transition-transform" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z" />
+         </svg><span id="home-phone" class="font-body">+91 62970 20266</span> </a>
+       </div><!-- CTA Button --> <button onclick="navigateTo('categories')" class="deco-button w-full rounded-md py-4 text-center font-accent text-lg animate-in stagger-7"> <span class="flex items-center justify-center gap-3"> Explore Our Culinary Collection 
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8l4 4m0 0l-4 4m4-4H3" />
+         </svg></span> </button> <!-- Decorative Bottom -->
+       <div class="text-center mt-8">
+        <div class="flex justify-center gap-2">
+         <div class="w-2 h-2 bg-amber-400 rotate-45"></div>
+         <div class="w-2 h-2 bg-amber-400"></div>
+         <div class="w-2 h-2 bg-amber-400 rotate-45"></div>
+        </div>
+       </div>
+      </div>
+     </div>
+    </section><!-- Section 2: Menu Categories -->
+    <section id="categories-section" class="section p-4 sm:p-8 pt-24">
+     <div class="max-w-7xl mx-auto"><!-- Header -->
+      <div class="text-center mb-12 animate-in">
+       <div class="flex justify-center gap-2 mb-4">
+        <div class="w-2 h-2 bg-amber-400 rotate-45"></div>
+        <div class="w-2 h-2 bg-amber-400"></div>
+        <div class="w-2 h-2 bg-amber-400 rotate-45"></div>
+       </div>
+       <h2 class="font-display text-5xl sm:text-6xl font-black gold-text mb-4">Menu Categories</h2>
+       <p class="font-accent text-amber-400 tracking-widest uppercase text-sm">Select a category to begin your culinary journey</p>
+      </div><!-- Categories Grid -->
+      <div id="categories-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Categories will be rendered here -->
+      </div>
+     </div><!-- Back Button - Top Right --> <button onclick="navigateTo('home')" class="fixed top-4 right-4 sm:top-8 sm:right-8 deco-button-secondary rounded-md px-4 sm:px-6 py-2 sm:py-3 font-accent inline-flex items-center gap-2 z-40">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+      </svg><span class="hidden sm:inline">Home</span> </button>
+      <div class="h-32 sm:h-26"></div>
+
+
+    </section><!-- Section 3: Dishes -->
+    <section id="dishes-section" class="section p-4 sm:p-8 pt-24 ">
+     <div class="max-w-7xl mx-auto"><!-- Header -->
+      <div class="text-center mb-12 animate-in">
+       <div class="flex justify-center gap-2 mb-4">
+        <div class="w-2 h-2 bg-amber-400 rotate-45"></div>
+        <div class="w-2 h-2 bg-amber-400"></div>
+        <div class="w-2 h-2 bg-amber-400 rotate-45"></div>
+       </div>
+       <h2 id="dishes-title" class="font-display text-5xl sm:text-6xl font-black gold-text mb-3">Culinary Selections</h2>
+       <p id="dishes-subtitle" class="font-accent text-amber-400 tracking-widest uppercase text-sm">Discover exceptional flavors</p>
+      </div><!-- Dishes Grid -->
+      <div id="dishes-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8"><!-- Dishes will be rendered here -->
+      </div>
+     </div><!-- Back Button - Top Right --> <button onclick="navigateTo('categories')" class="fixed top-4 right-4 sm:top-8 sm:right-8 deco-button-secondary rounded-md px-4 sm:px-6 py-2 sm:py-3 font-accent inline-flex items-center gap-2 z-40">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18" />
+      </svg><span class="hidden sm:inline">Menu</span> </button>
+      <div class="h-32 sm:h-26"></div>
+    </section><!-- Cart Panel -->
+
+
+    <div id="cart-panel" class="fixed inset-0 z-[100] hidden">
+     <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="toggleCart()"></div>
+     <div class="absolute right-0 top-0 bottom-0 w-full max-w-md deco-card border-l-2 rounded-none transform translate-x-full transition-transform duration-300" id="cart-slider">
+      <div class="h-full flex flex-col p-8"><!-- Cart Header -->
+       <div class="flex items-center justify-between mb-8 pb-6 border-b-2 border-amber-400/30">
+        <h3 class="font-display text-3xl font-black gold-text">Your Order</h3><button onclick="toggleCart()" class="deco-button-secondary rounded-md p-2 font-accent text-xs">
+         <svg class="w-5 h-5" fill="none" stroke="currentColor" viewbox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+         </svg></button>
+       </div><!-- Cart Items -->
+       <div id="cart-items" class="flex-1 overflow-y-auto space-y-4"><!-- Cart items will be rendered here -->
+       </div><!-- Cart Footer -->
+       <div class="border-t-2 border-amber-400/30 pt-6 mt-6">
+        <div class="flex justify-between items-center mb-6"><span class="font-accent text-amber-400/80 uppercase tracking-wider text-sm">Grand Total</span> <span class="gold-text font-display text-4xl font-black">₹<span id="cart-panel-total">0</span></span>
+        </div><button id="checkout-btn" class="deco-button w-full rounded-md py-4 font-accent text-lg uppercase disabled:opacity-50 disabled:cursor-not-allowed" disabled onclick="notifyWaiter()"> Order Details </button>
+        <p class="text-center text-white/50 font-accent text-xs tracking-wider uppercase mt-4">© Developed By ~ Shankar Prasaad Pyke</p>
+       </div>
+      </div>
+     </div>
+    </div>
+   </div>
+  </div>
+  <script>
+
+  // ===== MENU DATA =====
+  const menuData = {
+    categories: [
+      {
+        id: "starters",
+        name: "Starters",
+        icon: "🍢",
+        description: "Begin your culinary journey",
+        subcategories: [
+          {
+            id: "veg-starters",
+            name: "Veg Starters",
+            icon: "🥦"
+          },
+          {
+            id: "non-veg-starters",
+            name: "Non-Veg Starters",
+            icon: "🍗"
+          }
+        ]
+      },
+      {
+        id: "main-course",
+        name: "Main Course",
+        icon: "🍛",
+        description: "Hearty and fulfilling dishes",
+        subcategories: [
+          {
+            id: "veg-main",
+            name: "Veg Main Course",
+            icon: "🥘"
+          },
+          {
+            id: "non-veg-main",
+            name: "Non-Veg Main Course",
+            icon: "🍖"
+          }
+        ]
+      },
+      {
+        id: "rice",
+        name: "Rice",
+        icon: "🍚",
+        description: "Steamed and flavored rice dishes"
+      },
+      {
+        id: "roti",
+        name: "Roti",
+        icon: "🫓",
+        description: "Freshly made Indian breads"
+      },
+      {
+        id: "drinks",
+        name: "Drinks",
+        icon: "🥤",
+        description: "Refreshing drinks"
+      },
+      {
+        id: "desserts",
+        name: "Desserts",
+        icon: "🍮",
+        description: "Sweet endings"
+      }
+    ],
+
+    dishes: {
+      // ===== VEG STARTERS =====
+      "veg-starters": [
+        {
+          id: "vs1",
+          name: "Paneer Tikka",
+          description: "Marinated cottage cheese grilled to perfection",
+          price: 280,
+          image: "paneertikka.jpg"
+        },
+        {
+          id: "vs2",
+          name: "Hara Bhara Kebab",
+          description: "Spinach and pea patties with aromatic spices",
+          price: 220,
+          image: "HaraBharaKabab.jpg"
+        }
+      ],
+
+      // ===== NON-VEG STARTERS =====
+      "non-veg-starters": [
+        {
+          id: "nvs1",
+          name: "Chicken Tikka Kebab",
+          description: "Juicy chicken kebabs marinated in spices and grilled",
+          price: 320,
+          image: "chickentikkakebab.jpg"
+        },
+        {
+          id: "nvs2",
+          name: "Mutton Seekh Kebab",
+          description: "Minced lamb skewers with herbs",
+          price: 380,
+          image: "MuttonSeekhKebab.jpg"
+        }
+      ],
+
+      // ===== VEG MAIN COURSE =====
+      "veg-main": [
+        {
+          id: "vm1",
+          name: "Dal Makhani",
+          description: "Creamy black lentils slow-cooked overnight",
+          price: 280,
+          image: "DalMakhani.jpg"
+        },
+        {
+          id: "vm2",
+          name: "Paneer Butter Masala",
+          description: "Cottage cheese in rich tomato gravy",
+          price: 320,
+          image: "PaneerButterMasala.jpg"
+        }
+      ],
+
+      // ===== NON-VEG MAIN COURSE =====
+      "non-veg-main": [
+        {
+          id: "nvm1",
+          name: "Butter Chicken",
+          description: "Iconic creamy tomato chicken curry",
+          price: 380,
+          image: "ButterChicken.jpg"
+        }
+      ],
+
+      // ===== RICE =====
+      "rice": [
+        {
+          id: "r1",
+          name: "Steamed Rice",
+          description: "Plain basmati rice",
+          price: 120,
+          image: "SteamedRice.jpg"
+        },
+        {
+          id: "r2",
+          name: "Jeera Rice",
+          description: "Basmati rice tempered with cumin",
+          price: 160,
+          image: "JeeraRice.jpg"
+        },
+        {
+          id: "r3",
+          name: "Veg Pulao",
+          description: "Mildly spiced rice with vegetables",
+          price: 180,
+          image: "vegpulao.jpg"
+        }
+      ],
+
+      // ===== ROTI =====
+      "roti": [
+        {
+          id: "rt1",
+          name: "Tandoori Roti",
+          description: "Whole wheat roti cooked in tandoor",
+          price: 40,
+          image: "TandooriRoti.jpg"
+        },
+        {
+          id: "rt2",
+          name: "Butter Roti",
+          description: "Soft roti topped with butter",
+          price: 50,
+          image: "ButterRoti.jpg"
+        },
+        {
+          id: "rt3",
+          name: "Butter Naan",
+          description: "Leavened bread brushed with butter",
+          price: 60,
+          image: "ButterNaan.jpg"
+        }
+      ],
+
+      // ===== DRINKS =====
+      "drinks": [
+        {
+          id: "bv1",
+          name: "Mango Lassi",
+          description: "Creamy yogurt smoothie with mango",
+          price: 120,
+          image: "MangoLassi.jpg"
+        }
+      ],
+
+      // ===== DESSERTS =====
+      "desserts": [
+        {
+          id: "d1",
+          name: "Gulab Jamun",
+          description: "Soft milk dumplings in rose syrup",
+          price: 150,
+          image: "GulabJamun.jpg"
+        }
+      ]
+    }
+  };
+
+
+
+    // ===== STATE =====
+    let currentSection = 'home';
+    let cart = [];
+    let config = {};
+
+    // ===== DEFAULT CONFIG =====
+    const defaultConfig = {
+      restaurant_name: 'XYZ Restaurant',
+      tagline: 'Fine Dining Experience',
+      description: 'Experience the art of culinary excellence with our exquisite blend of traditional flavors and modern gastronomy. From aromatic biryanis to succulent kebabs, every dish tells a story of passion and perfection.',
+      address: 'Asansol, West Bengal, India',
+      phone: '+91 62970 20266',
+      primary_color: '#d4af37',
+      background_color: '#1e1b4b',
+      text_color: '#ffffff',
+      surface_color: 'rgba(255, 255, 255, 0.12)',
+      accent_color: '#a855f7'
+    };
+
+    // ===== NAVIGATION =====
+    function navigate(section, data = null) {
+      // Hide current section
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      
+      // Show/hide cart header
+      const cartHeader = document.getElementById('cart-header');
+      if (section === 'home') {
+        cartHeader.classList.add('hidden');
+      } else {
+        cartHeader.classList.remove('hidden');
+      }
+      
+      // Handle section-specific logic
+      if (section === 'categories') {
+        renderCategories();
+      } else if (section === 'dishes' && data) {
+        renderDishes(data);
+      }
+      
+      // Show new section
+      setTimeout(() => {
+        document.getElementById(`${section}-section`).classList.add('active');
+      }, 50);
+      
+      currentSection = section;
+    }
+
+    function navigateTo(section, data = null, push = true) {
+      if (push) {
+        history.pushState({ section, data }, '', `#${section}`);
+      }
+
+      if (document.startViewTransition) {
+        document.startViewTransition(() => navigate(section, data));
+      } else {
+        navigate(section, data);
+      }
+    }
+
+
+    // ===== RENDER CATEGORIES =====
+    function renderCategories() {
+      const grid = document.getElementById('categories-grid');
+      grid.innerHTML = '';
+      
+      menuData.categories.forEach((category, index) => {
+        if (category.subcategories) {
+          // Render subcategories
+          category.subcategories.forEach((sub, subIndex) => {
+            const card = createCategoryCard(sub, category.name, index + subIndex);
+            grid.appendChild(card);
+          });
+        } else {
+          const card = createCategoryCard(category, null, index);
+          grid.appendChild(card);
+        }
+      });
+    }
+
+    function createCategoryCard(category, parentName, index) {
+      const card = document.createElement('div');
+      card.className = `category-card deco-card rounded-lg p-8 animate-in stagger-${(index % 9) + 1}`;
+      card.onclick = () => navigateTo('dishes', { categoryId: category.id, categoryName: category.name });
+      
+      card.innerHTML = `
+        <div class="flex flex-col h-full">
+          <div class="text-6xl mb-6 transform hover:scale-110 transition-transform">${category.icon}</div>
+          <h3 class="font-display text-3xl font-bold gold-text mb-2">${category.name}</h3>
+          ${parentName ? `<p class="font-accent text-amber-400/70 text-xs tracking-wider uppercase mb-3">${parentName}</p>` : ''}
+          <p class="text-white/70 text-sm flex-1 mb-4">${category.description || 'Exquisite selections await'}</p>
+          <div class="flex items-center text-amber-400 font-accent text-xs tracking-wider uppercase">
+            Explore
+            <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+            </svg>
+          </div>
+        </div>
+      `;
+      
+      return card;
+    }
+
+    // ===== RENDER DISHES =====
+    function renderDishes(data) {
+      const { categoryId, categoryName } = data;
+      const dishes = menuData.dishes[categoryId] || [];
+      
+      document.getElementById('dishes-title').textContent = categoryName;
+      document.getElementById('dishes-subtitle').textContent = `${dishes.length} dishes available`;
+      
+      const grid = document.getElementById('dishes-grid');
+      grid.innerHTML = '';
+      
+      dishes.forEach((dish, index) => {
+        const card = createDishCard(dish, index);
+        grid.appendChild(card);
+      });
+    }
+
+    function createDishCard(dish, index) {
+      const card = document.createElement('div');
+      card.className = `dish-card deco-card rounded-lg overflow-hidden animate-in stagger-${(index % 9) + 1}`;
+      card.id = `dish-${dish.id}`;
+      
+      const cartItem = cart.find(item => item.id === dish.id);
+      const quantity = cartItem ? cartItem.quantity : 1;
+      const inCart = !!cartItem;
+      
+      card.innerHTML = `
+      <div class="relative aspect-square overflow-hidden border-b-2 border-amber-400/20">
+        <img
+          src="${dish.image}"
+          alt="${dish.name}"
+          class="absolute inset-0 w-full h-full object-cover"
+          loading="lazy"
+        />
+
+        <!-- Dark gradient overlay (luxury look) -->
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+      </div>
+
+        <div class="p-6">
+          <h4 class="font-display text-2xl font-bold gold-text mb-2">${dish.name}</h4>
+          <p class="text-white/60 text-sm mb-4 line-clamp-2 font-body">${dish.description}</p>
+          <div class="deco-divider mb-4"></div>
+          <div class="flex items-center justify-between mb-4">
+            <span class="font-display text-3xl font-black gold-text">₹${dish.price}</span>
+            <div class="flex items-center gap-2 border-2 border-amber-400/40 rounded-md px-3 py-1">
+              <button onclick="updateQuantity('${dish.id}', -1)" class="text-amber-400 hover:text-amber-300 w-6 h-6 flex items-center justify-center text-lg font-bold transition-colors">−</button>
+              <span id="qty-${dish.id}" class="text-white font-bold w-6 text-center">${quantity}</span>
+              <button onclick="updateQuantity('${dish.id}', 1)" class="text-amber-400 hover:text-amber-300 w-6 h-6 flex items-center justify-center text-lg font-bold transition-colors">+</button>
+            </div>
+          </div>
+          <button 
+            id="add-btn-${dish.id}"
+            onclick="toggleCartItem('${dish.id}')"
+            class="${inCart ? 'deco-button-secondary' : 'deco-button'} w-full rounded-md py-3 font-accent text-sm uppercase transition-all"
+          >
+            ${inCart ? 'Remove from Order' : 'Add to Order'}
+          </button>
+        </div>
+      `;
+      
+      return card;
+    }
+
+    // ===== CART FUNCTIONS =====
+    function updateQuantity(dishId, delta) {
+      const qtyEl = document.getElementById(`qty-${dishId}`);
+      if (!qtyEl) return;
+      
+      let qty = parseInt(qtyEl.textContent) + delta;
+      if (qty < 1) qty = 1;
+      if (qty > 20) qty = 20;
+      
+      qtyEl.textContent = qty;
+      
+      // Update cart if item exists
+      const cartItem = cart.find(item => item.id === dishId);
+      if (cartItem) {
+        cartItem.quantity = qty;
+        updateCartUI();
+      }
+    }
+
+    function addToCart(dishId) {
+      // Find dish in menu data
+      let dish = null;
+      for (const category in menuData.dishes) {
+        const found = menuData.dishes[category].find(d => d.id === dishId);
+        if (found) {
+          dish = found;
+          break;
+        }
+      }
+      if (!dish) return;
+      
+      const qtyEl = document.getElementById(`qty-${dishId}`);
+      const quantity = qtyEl ? parseInt(qtyEl.textContent) : 1;
+      
+      const existingItem = cart.find(item => item.id === dishId);
+      if (existingItem) {
+        existingItem.quantity = quantity;
+      } else {
+        cart.push({ ...dish, quantity });
+      }
+      
+      // Update button state
+      const btn = document.getElementById(`add-btn-${dishId}`);
+      if (btn) {
+        btn.className = 'deco-button-secondary w-full rounded-md py-3 font-accent text-sm uppercase';
+        btn.textContent = 'Remove from Order';
+      }
+      
+      updateCartUI();
+    }
+
+    function removeFromCart(dishId) {
+      cart = cart.filter(item => item.id !== dishId);
+      
+      // Update button if on dishes page
+      const btn = document.getElementById(`add-btn-${dishId}`);
+      if (btn) {
+        btn.className = 'deco-button w-full rounded-md py-3 font-accent text-sm uppercase';
+        btn.textContent = 'Add to Order';
+      }
+      
+      updateCartUI();
+
+      const qtyEl = document.getElementById(`qty-${dishId}`);
+      if (qtyEl) qtyEl.textContent = 1;
+
+    }
+
+    function updateCartQuantity(dishId, delta) {
+      const cartItem = cart.find(item => item.id === dishId);
+      if (!cartItem) return;
+      
+      cartItem.quantity += delta;
+      
+      if (cartItem.quantity < 1) {
+        removeFromCart(dishId);
+      } else if (cartItem.quantity > 20) {
+        cartItem.quantity = 20;
+      } else {
+        updateCartUI();
+      }
+    }
+
+    function updateCartUI() {
+      const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+      const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.quantity), 0);
+      
+      document.getElementById('cart-count').textContent = totalItems;
+      document.getElementById('cart-total').textContent = totalPrice;
+      document.getElementById('cart-panel-total').textContent = totalPrice;
+      
+      // Update checkout button
+      const checkoutBtn = document.getElementById('checkout-btn');
+      checkoutBtn.disabled = cart.length === 0;
+      
+      // Render cart items
+      const cartItemsContainer = document.getElementById('cart-items');
+      
+      if (cart.length === 0) {
+        cartItemsContainer.innerHTML = `
+          <div class="text-center py-12">
+            <span class="text-6xl mb-4 block">🛒</span>
+            <p class="text-white/60 font-body">Your order is empty</p>
+            <p class="text-white/40 font-accent text-xs tracking-wider uppercase mt-2">Browse our culinary collection</p>
+          </div>
+        `;
+        return;
+      }
+      
+      cartItemsContainer.innerHTML = cart.map(item => `
+        <div class="deco-card rounded-lg p-4 hover:shadow-lg transition-shadow">
+          <div class="flex gap-4 mb-4">
+            <div class="w-16 h-16 rounded-md overflow-hidden border border-amber-400/20 shrink-0">
+              <img
+                src="${item.image}"
+                alt="${item.name}"
+                class="w-full h-full object-cover"
+                loading="lazy"
+              />
+            </div>
+
+            <div class="flex-1 min-w-0">
+              <h4 class="font-display font-bold gold-text truncate">${item.name}</h4>
+              <p class="text-amber-400/80 font-accent text-xs tracking-wider">₹${item.price}</p>
+              <p class="text-white/60 font-body text-sm">₹${item.price * item.quantity}</p>
+            </div>
+            <button onclick="removeFromCart('${item.id}')" class="text-white/40 hover:text-red-400 transition-colors self-start">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+              </svg>
+            </button>
+          </div>
+          <div class="flex items-center justify-center gap-3 border-t border-amber-400/20 pt-3">
+            <button onclick="updateCartQuantity('${item.id}', -1)" class="deco-button-secondary rounded-md px-3 py-2 font-accent text-xs">−</button>
+            <span class="text-white font-bold w-8 text-center">${item.quantity}</span>
+            <button onclick="updateCartQuantity('${item.id}', 1)" class="deco-button-secondary rounded-md px-3 py-2 font-accent text-xs">+</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function toggleCart() {
+      const panel = document.getElementById('cart-panel');
+      const slider = document.getElementById('cart-slider');
+      
+      if (panel.classList.contains('hidden')) {
+        panel.classList.remove('hidden');
+        setTimeout(() => {
+          slider.style.transform = 'translateX(0)';
+        }, 10);
+      } else {
+        slider.style.transform = 'translateX(100%)';
+        setTimeout(() => {
+          panel.classList.add('hidden');
+        }, 300);
+      }
+    }
+
+    function toggleCartItem(dishId) {
+      const exists = cart.find(item => item.id === dishId);
+
+      if (exists) {
+        removeFromCart(dishId);
+      } else {
+        addToCart(dishId);
+      }
+    }
+
+    // ===== SDK INTEGRATION =====
+    async function onConfigChange(newConfig) {
+      config = { ...defaultConfig, ...newConfig };
+      
+      // Update home section
+      const restaurantName = config.restaurant_name || defaultConfig.restaurant_name;
+      const tagline = config.tagline || defaultConfig.tagline;
+      const description = config.description || defaultConfig.description;
+      const address = config.address || defaultConfig.address;
+      const phone = config.phone || defaultConfig.phone;
+      
+      document.getElementById('home-restaurant-name').textContent = restaurantName;
+      document.getElementById('header-restaurant-name').textContent = restaurantName;
+      document.getElementById('home-tagline').textContent = tagline;
+      document.getElementById('home-description').textContent = description;
+      document.getElementById('home-address').textContent = address;
+      document.getElementById('home-phone').textContent = phone;
+      
+      // Update colors
+      const primaryColor = config.primary_color || defaultConfig.primary_color;
+      document.documentElement.style.setProperty('--primary-color', primaryColor);
+    }
+
+    function mapToCapabilities(cfg) {
+      return {
+        recolorables: [
+          {
+            get: () => cfg.primary_color || defaultConfig.primary_color,
+            set: (value) => {
+              cfg.primary_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ primary_color: value });
+            }
+          },
+          {
+            get: () => cfg.background_color || defaultConfig.background_color,
+            set: (value) => {
+              cfg.background_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ background_color: value });
+            }
+          },
+          {
+            get: () => cfg.text_color || defaultConfig.text_color,
+            set: (value) => {
+              cfg.text_color = value;
+              if (window.elementSdk) window.elementSdk.setConfig({ text_color: value });
+            }
+          }
+        ],
+        borderables: [],
+        fontEditable: undefined,
+        fontSizeable: undefined
+      };
+    }
+
+    function mapToEditPanelValues(cfg) {
+      return new Map([
+        ['restaurant_name', cfg.restaurant_name || defaultConfig.restaurant_name],
+        ['tagline', cfg.tagline || defaultConfig.tagline],
+        ['description', cfg.description || defaultConfig.description],
+        ['address', cfg.address || defaultConfig.address],
+        ['phone', cfg.phone || defaultConfig.phone]
+      ]);
+    }
+
+    // ===== NOTIFY WAITER =====
+    function notifyWaiter() {
+      if (cart.length === 0) return;
+      
+      // Create notification overlay
+      const notification = document.createElement('div');
+      notification.className = 'fixed inset-0 z-[200] flex items-center justify-center';
+      notification.innerHTML = `
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm"></div>
+        <div class="relative deco-card rounded-lg p-8 max-w-md mx-4 animate-in">
+          <div class="text-6xl mb-4 text-center">👋</div>
+          <h3 class="font-display text-3xl font-black gold-text mb-4 text-center">Your Order Is Ready to Show</h3>
+          <div class="bg-black/40 border-2 border-amber-400/30 rounded-lg p-4 mb-6">
+            <p class="font-accent text-amber-400/80 uppercase tracking-wider text-xs mb-3 text-center">Your Order Summary</p>
+            <div class="space-y-2 mb-4 max-h-64 overflow-y-auto">
+              ${cart.map(item => `
+                <div class="flex justify-between items-center text-white/80">
+                  <span class="font-body">${item.name} × ${item.quantity}</span>
+                  <span class="gold-text font-bold">₹${item.price * item.quantity}</span>
+                </div>
+              `).join('')}
+            </div>
+            <div class="border-t border-amber-400/20 pt-3 flex justify-between items-center">
+              <span class="font-accent text-amber-400/80 uppercase tracking-wider text-xs">Total</span>
+              <span class="font-display text-2xl font-black gold-text">₹${cart.reduce((sum, item) => sum + (item.price * item.quantity), 0)}</span>
+            </div>
+          </div>
+          <p class="text-white/70 font-body mb-6 text-center">Please wait for the waiter to arrive and then show this to him.</p>
+          <button onclick="closeNotification()" class="deco-button rounded-md px-8 py-3 font-accent w-full">
+            Got It
+          </button>
+        </div>
+      `;
+      
+      document.body.appendChild(notification);
+    }
+
+    function closeNotification() {
+      const notification = document.querySelector('.fixed.inset-0.z-\\[200\\]');
+      if (notification) {
+        notification.style.opacity = '0';
+        notification.style.transition = 'opacity 0.3s ease';
+        setTimeout(() => notification.remove(), 300);
+      }
+    }
+
+    // ===== INITIALIZE =====
+    if (window.elementSdk) {
+      window.elementSdk.init({
+        defaultConfig,
+        onConfigChange,
+        mapToCapabilities,
+        mapToEditPanelValues
+      });
+    } else {
+      onConfigChange(defaultConfig);
+    }
+    
+    // Initialize cart UI
+    updateCartUI();
+
+    window.addEventListener('popstate', (event) => {
+      if (event.state?.section) {
+        navigate(event.state.section, event.state.data);
+      } else {
+        navigate('home');
+      }
+    });
+
+  </script>
+</html>
